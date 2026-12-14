@@ -1,0 +1,646 @@
+[
+ {
+  "id": "utg-bb-srp",
+  "name": "UTG 开池，BB 跟注",
+  "oop": "BB",
+  "ip": "UTG",
+  "put": 3,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-UTG",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "UTG-RFI",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "UTG",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "hj-bb-srp",
+  "name": "HJ 开池，BB 跟注",
+  "oop": "BB",
+  "ip": "HJ",
+  "put": 3,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-MP",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "MP-RFI",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "HJ",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "co-bb-srp",
+  "name": "CO 开池，BB 跟注",
+  "oop": "BB",
+  "ip": "CO",
+  "put": 3,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-CO",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "CO-RFI",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "CO",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "btn-bb-srp",
+  "name": "BTN 开池，BB 跟注",
+  "oop": "BB",
+  "ip": "BTN",
+  "put": 3,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-BTN",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "BTN-RFI",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "BTN",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "sb-bb-srp",
+  "name": "SB 开池，BB 跟注",
+  "oop": "SB",
+  "ip": "BB",
+  "put": 3,
+  "dead": 0,
+  "oopSteps": [
+   [
+    "SB-RFI",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "BB-vs-open-SB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "SB",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "utg-hj-3bet",
+  "name": "UTG 开池，HJ 3bet，UTG 跟注",
+  "oop": "UTG",
+  "ip": "HJ",
+  "put": 9,
+  "dead": 1.5,
+  "oopSteps": [
+   [
+    "UTG-RFI",
+    "raise"
+   ],
+   [
+    "UTG-vs-3bet-MP",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "MP-vs-open-UTG",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "UTG",
+    "开池 3 BB"
+   ],
+   [
+    "HJ",
+    "3bet 到 9 BB"
+   ],
+   [
+    "UTG",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "utg-co-3bet",
+  "name": "UTG 开池，CO 3bet，UTG 跟注",
+  "oop": "UTG",
+  "ip": "CO",
+  "put": 9,
+  "dead": 1.5,
+  "oopSteps": [
+   [
+    "UTG-RFI",
+    "raise"
+   ],
+   [
+    "UTG-vs-3bet-CO",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "CO-vs-open-UTG",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "UTG",
+    "开池 3 BB"
+   ],
+   [
+    "CO",
+    "3bet 到 9 BB"
+   ],
+   [
+    "UTG",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "utg-btn-3bet",
+  "name": "UTG 开池，BTN 3bet，UTG 跟注",
+  "oop": "UTG",
+  "ip": "BTN",
+  "put": 9,
+  "dead": 1.5,
+  "oopSteps": [
+   [
+    "UTG-RFI",
+    "raise"
+   ],
+   [
+    "UTG-vs-3bet-BTN",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "BTN-vs-open-UTG",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "UTG",
+    "开池 3 BB"
+   ],
+   [
+    "BTN",
+    "3bet 到 9 BB"
+   ],
+   [
+    "UTG",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "utg-sb-3bet",
+  "name": "UTG 开池，SB 3bet，UTG 跟注",
+  "oop": "SB",
+  "ip": "UTG",
+  "put": 12,
+  "dead": 1,
+  "oopSteps": [
+   [
+    "SB-vs-open-UTG",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "UTG-RFI",
+    "raise"
+   ],
+   [
+    "UTG-vs-3bet-SB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "UTG",
+    "开池 3 BB"
+   ],
+   [
+    "SB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "UTG",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "utg-bb-3bet",
+  "name": "UTG 开池，BB 3bet，UTG 跟注",
+  "oop": "BB",
+  "ip": "UTG",
+  "put": 12,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-UTG",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "UTG-RFI",
+    "raise"
+   ],
+   [
+    "UTG-vs-3bet-BB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "UTG",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "UTG",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "hj-sb-3bet",
+  "name": "HJ 开池，SB 3bet，HJ 跟注",
+  "oop": "SB",
+  "ip": "HJ",
+  "put": 12,
+  "dead": 1,
+  "oopSteps": [
+   [
+    "SB-vs-open-MP",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "MP-RFI",
+    "raise"
+   ],
+   [
+    "MP-vs-3bet-SB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "HJ",
+    "开池 3 BB"
+   ],
+   [
+    "SB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "HJ",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "hj-bb-3bet",
+  "name": "HJ 开池，BB 3bet，HJ 跟注",
+  "oop": "BB",
+  "ip": "HJ",
+  "put": 12,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-MP",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "MP-RFI",
+    "raise"
+   ],
+   [
+    "MP-vs-3bet-BB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "HJ",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "HJ",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "co-btn-3bet",
+  "name": "CO 开池，BTN 3bet，CO 跟注",
+  "oop": "CO",
+  "ip": "BTN",
+  "put": 9,
+  "dead": 1.5,
+  "oopSteps": [
+   [
+    "CO-RFI",
+    "raise"
+   ],
+   [
+    "CO-vs-3bet-BTN",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "BTN-vs-open-CO",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "CO",
+    "开池 3 BB"
+   ],
+   [
+    "BTN",
+    "3bet 到 9 BB"
+   ],
+   [
+    "CO",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "co-sb-3bet",
+  "name": "CO 开池，SB 3bet，CO 跟注",
+  "oop": "SB",
+  "ip": "CO",
+  "put": 12,
+  "dead": 1,
+  "oopSteps": [
+   [
+    "SB-vs-open-CO",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "CO-RFI",
+    "raise"
+   ],
+   [
+    "CO-vs-3bet-SB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "CO",
+    "开池 3 BB"
+   ],
+   [
+    "SB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "CO",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "co-bb-3bet",
+  "name": "CO 开池，BB 3bet，CO 跟注",
+  "oop": "BB",
+  "ip": "CO",
+  "put": 12,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-CO",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "CO-RFI",
+    "raise"
+   ],
+   [
+    "CO-vs-3bet-BB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "CO",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "CO",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "btn-sb-3bet",
+  "name": "BTN 开池，SB 3bet，BTN 跟注",
+  "oop": "SB",
+  "ip": "BTN",
+  "put": 12,
+  "dead": 1,
+  "oopSteps": [
+   [
+    "SB-vs-open-BTN",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "BTN-RFI",
+    "raise"
+   ],
+   [
+    "BTN-vs-3bet-SB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "BTN",
+    "开池 3 BB"
+   ],
+   [
+    "SB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "BTN",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "btn-bb-3bet",
+  "name": "BTN 开池，BB 3bet，BTN 跟注",
+  "oop": "BB",
+  "ip": "BTN",
+  "put": 12,
+  "dead": 0.5,
+  "oopSteps": [
+   [
+    "BB-vs-open-BTN",
+    "raise"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "BTN-RFI",
+    "raise"
+   ],
+   [
+    "BTN-vs-3bet-BB",
+    "call"
+   ]
+  ],
+  "preflop": [
+   [
+    "BTN",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "BTN",
+    "跟注"
+   ]
+  ]
+ },
+ {
+  "id": "sb-bb-3bet",
+  "name": "SB 开池，BB 3bet，SB 跟注",
+  "oop": "SB",
+  "ip": "BB",
+  "put": 12,
+  "dead": 0,
+  "oopSteps": [
+   [
+    "SB-RFI",
+    "raise"
+   ],
+   [
+    "SB-vs-3bet-BB",
+    "call"
+   ]
+  ],
+  "ipSteps": [
+   [
+    "BB-vs-open-SB",
+    "raise"
+   ]
+  ],
+  "preflop": [
+   [
+    "SB",
+    "开池 3 BB"
+   ],
+   [
+    "BB",
+    "3bet 到 12 BB"
+   ],
+   [
+    "SB",
+    "跟注"
+   ]
+  ]
+ }
+]

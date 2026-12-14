@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GTO 决策练习</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="GTO 决策练习首页"><span class="brand-mark" aria-hidden="true">♠</span><span>GTO 决策练习</span><small>Demo</small></a>
+  </header>
+  <main class="workspace">
+    <section class="setup" aria-labelledby="setup-title">
+      <div class="section-heading"><h1 id="setup-title">练什么局面</h1><span class="tag">两人底池</span></div>
+      <label>起始有效筹码<select id="stack"><option value="any">不限</option><option value="30">30 BB</option><option value="50">50 BB</option><option value="100" selected>100 BB</option><option value="200">200 BB</option></select></label>
+      <label>翻前行动线<select id="line"><option value="any" selected>随机</option></select></label>
+      <label>你的位置<select id="position"><option value="any" selected>随机</option></select></label>
+      <button class="secondary shuffle" id="new-question">换个局面 <span aria-hidden="true">↻</span></button>
+      <p class="setup-note">先选动作，再看答案。GTO 会用的动作都算对，不会用的看少了多少 EV。</p>
+      <button class="text-button" id="source-button">数据来源与 Demo 范围</button>
+      <button class="text-button" id="import-button">导入我的手牌</button>
+      <div class="practice-chip" id="practice-chip" hidden><span id="practice-text"></span><button class="text-button" id="practice-exit" type="button">退出</button></div>
+    </section>
+
+    <section class="training" id="training" aria-label="训练牌桌">
+      <div class="table-top"><div><span id="street-label">Preflop · 翻前</span><h2 id="scenario-name">正在准备局面</h2></div><span class="table-caption" id="table-caption">两人底池</span></div>
+      <p class="matchup" id="matchup"></p>
+
+      <div class="line-strip" id="action-strip" aria-label="本手行动线"></div>
+
+      <div class="ring" id="table-ring" aria-label="训练牌桌">
+        <div class="ring-rail" aria-hidden="true"></div>
+        <div class="pot"><span>底池</span><strong id="pot">7.5 <small>BB</small></strong></div>
+        <div class="board" id="board" aria-label="公共牌"></div>
+        <div class="ring-seats" id="ring-seats"></div>
+        <div class="ring-bets" id="ring-bets" aria-hidden="true"></div>
+        <div class="egg-toast" id="egg-toast" role="status" hidden></div>
+      </div>
+
+      <div class="decision" id="decision"><div class="decision-heading"><span id="prompt">轮到你行动</span><span class="decision-tools"><button class="text-button" id="ask-button" type="button" hidden>问 AI</button><span id="decision-position"></span></span></div><div class="result-badge" id="result-badge" hidden></div>
+        <div class="actions" id="actions"></div>
+        <div class="decision-next"><button id="continue-button" class="next-button" type="button" hidden>继续 <kbd>Enter</kbd></button></div>
+        <div class="hand-end" id="hand-end" hidden><span id="hand-end-text"></span><button id="next-question" class="next-button" type="button">下一题 <kbd>Enter</kbd></button></div></div>
+
+      <!-- 选择后的频率：放在牌桌下方，自动推进后仍保留上一决策 -->
+      <div class="feedback" id="feedback-content" hidden>
+        <div class="feedback-heading"><h2 id="feedback-title">当前手牌的策略频率</h2><span class="tag" id="feedback-street">频率</span></div>
+        <div class="best-action" id="best-action" hidden></div>
+        <div class="chosen-result" id="chosen-result" aria-live="polite"></div>
+        <div class="frequency-chart" id="frequencies"></div>
+        <div class="metrics" id="metrics" aria-label="关键指标对比"></div>
+        <p class="feedback-note">GTO 会用的动作都算对。不会用的看少了多少 EV：不到底池 1% 也算对，1%~5% 算小亏，再多算错。</p>
+      </div>
+      <div class="continuation"><p id="flow-note">先选择一个动作，答案随后揭示</p></div>
+
+      <div class="empty" id="empty" hidden><span aria-hidden="true">♧</span><h2>这个组合还没有题目</h2><p>换一条行动线、位置或筹码档位。不会用其他局面的策略替代当前答案。</p><button id="reset-filters" class="secondary">回到默认筛选</button></div>
+    </section>
+
+    <section class="review" id="review" hidden aria-labelledby="review-title">
+      <div class="review-head">
+        <div><h2 id="review-title">复盘</h2><p id="review-summary" class="review-summary"></p><p id="review-egg" class="egg-banner" hidden></p></div>
+        <div class="review-buttons"><button id="review-practice" class="primary" type="button">练这手</button><button id="review-close" class="secondary" type="button">返回练习</button></div>
+      </div>
+      <div id="review-items"></div>
+    </section>
+  </main>
+  <footer class="bottom-note"><span>6-max 现金 · 无抽水 · 翻前行动线给定，从翻牌开始</span><span>仅作娱乐，非宣传赌博</span></footer>
+
+  <dialog id="source-dialog"><button id="close-source" class="dialog-close" aria-label="关闭数据说明">×</button><h2>这份 Demo 能练什么</h2><p>两人底池决策练习。翻前行动线和双方范围来自 pekarstas 6-max 公开图表；翻牌、转牌、河牌的频率来自开源求解器的离线计算，每道题从翻牌开始。</p><ul><li id="scope-count"></li><li>只覆盖 6 人桌现金的单挑底池，100BB 筹码；其他桌型、MTT 和其他筹码深度没有收录。</li><li>翻前范围按图表里每一步动作频率相乘得到，不是从翻前完整均衡推演出来的。</li><li>无抽水；翻牌 33% / 75% 两个下注尺度、60% 加注和必要全下。3bet 底池的转牌和河牌同样是 33% / 75%；单加注底池的转牌和河牌只有 75%。</li><li>每个局面只收录出现概率较高的几条后续牌面，很少的线路在后续街没有收录。</li><li>不保存个人资料、牌谱或答题记录。</li></ul><p>求解引擎：<a href="https://github.com/MatthewPDingle/GTOpen" target="_blank" rel="noopener">GTOpen（Apache-2.0）</a>；翻前图表：<a href="https://github.com/AHTOOOXA/poker-charts" target="_blank" rel="noopener">pekarstas（MIT）</a>。<a href="./THIRD_PARTY.txt" target="_blank" rel="noopener">第三方许可</a></p></dialog>
+  <dialog id="import-dialog" class="import-dialog">
+    <button id="close-import" class="dialog-close" aria-label="关闭导入">×</button>
+    <h2>导入我的手牌</h2>
+    <div class="import-tabs" role="tablist">
+      <button id="tab-paste" class="tab" role="tab" aria-selected="true" type="button">粘贴牌谱</button>
+      <button id="tab-manual" class="tab" role="tab" aria-selected="false" type="button">手动录入</button>
+    </div>
+    <div id="pane-paste" role="tabpanel">
+      <p class="import-note">支持 PokerStars 风格的文本牌谱，一段里可以有多手：直接粘贴，或选 .txt 文件。只对照题库里收录的行动线和翻牌，其余的会列出未收录的原因。牌谱只在浏览器里解析，不上传、不保存。</p>
+      <textarea id="import-text" rows="7" spellcheck="false" placeholder="PokerStars Hand #123456: Hold'em No Limit ($0.05/$0.10 USD) - ..."></textarea>
+      <div class="import-actions">
+        <label class="file-label">选择文件<input type="file" id="import-file" accept=".txt,text/plain" hidden></label>
+        <button id="import-parse" class="primary" type="button">解析</button>
+      </div>
+    </div>
+    <div id="pane-manual" role="tabpanel" hidden>
+      <div class="manual-grid">
+        <label>行动线<select id="manual-line"></select></label>
+        <label>你的位置<select id="manual-seat"></select></label>
+        <label>手牌 1<select id="manual-c1" class="card-pick"></select></label>
+        <label>手牌 2<select id="manual-c2" class="card-pick"></select></label>
+        <label>翻牌 1<select id="manual-f1" class="card-pick"></select></label>
+        <label>翻牌 2<select id="manual-f2" class="card-pick"></select></label>
+        <label>翻牌 3<select id="manual-f3" class="card-pick"></select></label>
+        <label>转牌（可不填）<select id="manual-t" class="card-pick"></select></label>
+        <label>河牌（可不填）<select id="manual-r" class="card-pick"></select></label>
+      </div>
+      <div class="manual-actions">
+        <h3>翻后行动（按顺序）</h3>
+        <div id="manual-rows"></div>
+        <button id="manual-add" class="secondary" type="button">添加一步</button>
+      </div>
+      <div class="import-actions">
+        <button id="manual-review" class="primary" type="button">复盘这手</button>
+        <button id="manual-practice" class="secondary" type="button">练这手</button>
+      </div>
+    </div>
+    <div id="import-results" class="import-results" aria-live="polite"></div>
+  </dialog>
+  <dialog id="ask-dialog" class="ask-dialog">
+    <button id="close-ask" class="dialog-close" aria-label="关闭">×</button>
+    <h2>问 AI</h2>
+    <p class="import-note">下面这段话已经带上局面、手牌和求解器的频率、EV。补一句你的疑问，复制后粘贴到你常用的 AI 里。AI 的解释仅供参考，判断以题库频率为准。</p>
+    <div class="ask-chips" id="ask-chips"></div>
+    <label class="ask-label">你的疑问<textarea id="ask-question" rows="2" placeholder="例如：为什么这里不下注 75%？"></textarea></label>
+    <label class="ask-label">要复制的内容（可以再改）<textarea id="ask-text" rows="11" spellcheck="false"></textarea></label>
+    <div class="import-actions"><span id="ask-status" class="ask-status" aria-live="polite"></span><button id="ask-copy" class="primary" type="button">复制</button></div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
